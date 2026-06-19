@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #1a1a1a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #1a1a1a;
+  color: #f6f6f6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@layer components {
+  .container-tight {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .section-pad {
+    @apply py-20 sm:py-28;
+  }
+
+  /* Eyebrow label above section titles */
+  .eyebrow {
+    @apply mb-3 inline-block font-display text-sm uppercase tracking-[0.3em] text-ember;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-ember px-7 py-3.5 font-display text-lg uppercase tracking-wider text-charcoal-950 transition-all duration-200 hover:bg-ember-400 hover:shadow-[0_0_30px_-5px_#FF5C00] active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/20 bg-white/5 px-7 py-3.5 font-display text-lg uppercase tracking-wider text-white backdrop-blur-sm transition-all duration-200 hover:border-ember hover:text-ember active:scale-95;
+  }
+}
+
+/* Custom scrollbar — tactical feel */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #FF5C00;
+  border-radius: 0;
+}

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Propuesta Comercial · Escuadrón Paintball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --charcoal: #1a1a1a;
+        --charcoal-900: #141414;
+        --ember: #ff5c00;
+        --ember-soft: rgba(255, 92, 0, 0.12);
+        --ink: #f6f6f6;
+        --muted: #9a9a9a;
+        --line: rgba(255, 255, 255, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: #0d0d0d;
+        color: var(--ink);
+        line-height: 1.6;
+        padding: 32px 16px;
+      }
+
+      .page {
+        max-width: 820px;
+        margin: 0 auto;
+        background: var(--charcoal);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+      }
+
+      .display {
+        font-family: "Black Ops One", sans-serif;
+        letter-spacing: 0.02em;
+      }
+
+      /* --- Header --- */
+      .header {
+        padding: 40px;
+        background: linear-gradient(135deg, #1f1f1f 0%, #0d0d0d 100%);
+        border-bottom: 3px solid var(--ember);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+      .dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        background: var(--ember);
+        box-shadow: 0 0 14px var(--ember);
+      }
+      .brand span {
+        font-size: 20px;
+      }
+      .brand .accent {
+        color: var(--ember);
+      }
+      .eyebrow {
+        color: var(--ember);
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .header h1 {
+        font-size: 38px;
+        line-height: 1.1;
+        margin-top: 10px;
+      }
+      .header h1 .accent {
+        color: var(--ember);
+      }
+      .header p.lead {
+        color: var(--muted);
+        margin-top: 14px;
+        max-width: 560px;
+      }
+
+      /* --- Sections --- */
+      .section {
+        padding: 34px 40px;
+        border-bottom: 1px solid var(--line);
+      }
+      .section h2 {
+        font-size: 20px;
+        margin-bottom: 16px;
+      }
+      .section h2 .accent {
+        color: var(--ember);
+      }
+
+      /* --- Demo link --- */
+      .demo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        background: var(--ember-soft);
+        border: 1px solid rgba(255, 92, 0, 0.4);
+        border-radius: 12px;
+        padding: 20px 24px;
+      }
+      .demo .label {
+        font-size: 13px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+      }
+      .demo .url {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--ember);
+        word-break: break-all;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--ember);
+        color: #0d0d0d;
+        font-family: "Black Ops One", sans-serif;
+        text-decoration: none;
+        padding: 12px 22px;
+        border-radius: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+
+      /* --- Feature list --- */
+      .features {
+        list-style: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 26px;
+      }
+      .features li {
+        position: relative;
+        padding-left: 26px;
+        font-size: 14px;
+        color: #d8d8d8;
+      }
+      .features li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: var(--ember);
+        font-weight: 700;
+      }
+
+      /* --- Pricing --- */
+      .pricing {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .tier {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 22px 18px;
+        background: var(--charcoal-900);
+        display: flex;
+        flex-direction: column;
+      }
+      .tier.featured {
+        border-color: var(--ember);
+        background: linear-gradient(180deg, var(--ember-soft), var(--charcoal-900));
+      }
+      .tier .tier-name {
+        font-family: "Black Ops One", sans-serif;
+        font-size: 18px;
+      }
+      .tier .badge {
+        display: inline-block;
+        margin-top: 6px;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--ember);
+        font-weight: 700;
+      }
+      .tier .price {
+        font-family: "Black Ops One", sans-serif;
+        font-size: 26px;
+        margin: 14px 0 4px;
+      }
+      .tier .price small {
+        display: block;
+        font-family: "Inter", sans-serif;
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+      .tier ul {
+        list-style: none;
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+      }
+      .tier ul li {
+        font-size: 12.5px;
+        color: #cfcfcf;
+        position: relative;
+        padding-left: 18px;
+      }
+      .tier ul li::before {
+        content: "›";
+        position: absolute;
+        left: 0;
+        color: var(--ember);
+        font-weight: 700;
+      }
+
+      /* --- Ongoing costs --- */
+      .ongoing {
+        margin-top: 18px;
+        border: 1px dashed var(--line);
+        border-radius: 12px;
+        padding: 18px 22px;
+        background: var(--charcoal-900);
+      }
+      .ongoing-title {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--ember);
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .ongoing ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .ongoing li {
+        font-size: 13px;
+        color: #cfcfcf;
+        padding-left: 18px;
+        position: relative;
+      }
+      .ongoing li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: var(--ember);
+      }
+      .ongoing strong {
+        color: var(--ink);
+      }
+
+      /* --- CTA --- */
+      .cta {
+        text-align: center;
+        background: linear-gradient(135deg, #1f1f1f 0%, #0d0d0d 100%);
+        padding: 38px 40px;
+      }
+      .cta h2 {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+      .cta h2 .accent {
+        color: var(--ember);
+      }
+      .cta p {
+        color: var(--muted);
+        margin-bottom: 22px;
+      }
+
+      /* --- Contact / footer --- */
+      .contact {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        padding: 28px 40px;
+        background: #0d0d0d;
+      }
+      .contact .field .k {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--muted);
+      }
+      .contact .field .v {
+        font-size: 15px;
+        font-weight: 600;
+        margin-top: 4px;
+        color: var(--ink);
+      }
+      .placeholder {
+        color: var(--ember);
+        background: var(--ember-soft);
+        padding: 1px 7px;
+        border-radius: 5px;
+        font-weight: 600;
+      }
+      .note {
+        max-width: 820px;
+        margin: 16px auto 0;
+        font-size: 11px;
+        color: #6a6a6a;
+        text-align: center;
+      }
+
+      @media (max-width: 640px) {
+        .features,
+        .pricing,
+        .contact {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* --- Print / PDF --- */
+      @media print {
+        body {
+          background: #fff;
+          padding: 0;
+        }
+        .page {
+          border: none;
+          border-radius: 0;
+          max-width: 100%;
+        }
+        .btn {
+          display: none;
+        }
+        @page {
+          margin: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <!-- HEADER -->
+      <header class="header">
+        <div class="brand">
+          <span class="dot"></span>
+          <span class="display">ESCUADRÓN<span class="accent"> PAINTBALL</span></span>
+        </div>
+        <div class="eyebrow">Propuesta Comercial · Sitio Web</div>
+        <h1 class="display">
+          La presencia digital que <span class="accent">tu cancha merece</span>
+        </h1>
+        <p class="lead">
+          Un sitio web profesional, rápido y pensado para convertir visitas en
+          reservas. Diseñado a medida para Escuadrón Paintball — cumpleaños,
+          eventos grupales y empresas.
+        </p>
+      </header>
+
+      <!-- DEMO LINK -->
+      <section class="section">
+        <h2 class="display">Demo <span class="accent">en vivo</span></h2>
+        <div class="demo">
+          <div>
+            <div class="label">Mirá el sitio funcionando</div>
+            <div class="url">escuadron-paintball.vercel.app</div>
+          </div>
+          <a class="btn" href="https://escuadron-paintball.vercel.app">Abrir demo</a>
+        </div>
+      </section>
+
+      <!-- INCLUYE -->
+      <section class="section">
+        <h2 class="display">Qué incluye <span class="accent">el sitio</span></h2>
+        <ul class="features">
+          <li>Diseño 100% a medida, estética táctica de paintball</li>
+          <li>Totalmente responsive (celular, tablet y desktop)</li>
+          <li>Portada cinematográfica con llamados a la acción</li>
+          <li>Sección de paquetes (cumpleaños, grupos, juego libre)</li>
+          <li>Galería de fotos de acción</li>
+          <li>Reseñas reales de Google integradas (4.4★ · 252)</li>
+          <li>Formulario de reserva que abre WhatsApp con los datos</li>
+          <li>Botón flotante de WhatsApp en todo el sitio</li>
+          <li>Mapa de ubicación de Benavidez integrado</li>
+          <li>SEO en español y geolocalizado para aparecer en Google</li>
+          <li>Animaciones suaves al hacer scroll</li>
+          <li>Carga ultra rápida (sitio estático optimizado)</li>
+        </ul>
+      </section>
+
+      <!-- PRICING -->
+      <section class="section">
+        <h2 class="display">Planes <span class="accent">y precios</span></h2>
+        <div class="pricing">
+          <div class="tier">
+            <div class="tier-name">Básico</div>
+            <div class="badge">Presencia online</div>
+            <div class="price">
+              USD 150–250<small>pago único</small>
+            </div>
+            <ul>
+              <li>Sitio de una página (landing)</li>
+              <li>Diseño responsive a medida</li>
+              <li>Formulario de contacto por WhatsApp</li>
+              <li>Galería con tus fotos</li>
+              <li>SEO básico + Google Maps</li>
+              <li>Publicación en dominio gratuito</li>
+            </ul>
+          </div>
+
+          <div class="tier featured">
+            <div class="tier-name">Estándar</div>
+            <div class="badge">★ Más elegido</div>
+            <div class="price">
+              USD 400<small>pago único · plan recomendado</small>
+            </div>
+            <ul>
+              <li>Todo lo del plan Básico</li>
+              <li>Dominio propio (.com / .com.ar)</li>
+              <li>Hosting configurado y mantenido</li>
+              <li>Secciones de paquetes y reseñas</li>
+              <li>Integración con Google Business</li>
+              <li>SEO avanzado + Analytics</li>
+              <li>1 mes de soporte y cambios</li>
+            </ul>
+          </div>
+
+          <div class="tier">
+            <div class="tier-name">Premium</div>
+            <div class="badge">Todo incluido</div>
+            <div class="price">
+              USD 700–1000<small>pago único</small>
+            </div>
+            <ul>
+              <li>Todo lo del plan Estándar</li>
+              <li>Sistema de reservas con calendario</li>
+              <li>Panel para editar precios y turnos</li>
+              <li>Integración con redes sociales</li>
+              <li>Galería y blog autoadministrable</li>
+              <li>Soporte prioritario continuo</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ongoing">
+          <div class="ongoing-title">Costos mensuales / anuales a considerar</div>
+          <ul>
+            <li><strong>Hosting:</strong> gratis para empezar (escalable a USD 20/mes si hiciera falta)</li>
+            <li><strong>Dominio propio</strong> (.com.ar): ~USD 10–15 por año</li>
+            <li><strong>Mantenimiento y soporte</strong> (opcional): USD 50–80/mes — actualizaciones, cambios y nuevas funciones</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta">
+        <h2 class="display">¿Te <span class="accent">interesa?</span></h2>
+        <p>Respondé este mensaje o escribime por WhatsApp y lo coordinamos.</p>
+        <a class="btn" href="https://wa.me/5491151208658">Escribime por WhatsApp</a>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="contact">
+        <div class="field">
+          <div class="k">Nombre</div>
+          <div class="v">Marcos Lopez</div>
+        </div>
+        <div class="field">
+          <div class="k">Email</div>
+          <div class="v">marclopeztapia@gmail.com</div>
+        </div>
+        <div class="field">
+          <div class="k">WhatsApp</div>
+          <div class="v">+54 9 11 5120-8658</div>
+        </div>
+      </section>
+    </div>
+
+    <p class="note">
+      Propuesta sin compromiso · Precios en dólares (USD), abonables en pesos al
+      tipo de cambio del día · El alcance final se confirma según el plan elegido.
+    </p>
+  </body>
+</html>
